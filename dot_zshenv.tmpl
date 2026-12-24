@@ -41,3 +41,11 @@ if [[ -S $_1p_agent && -z ${SSH_AUTH_SOCK-} ]]; then
 fi
 unset _1p_agent
 {{- end }}
+{{- if eq .chezmoi.hostname "bert" }}
+
+# Headless box: open links and OAuth sign-ins on the machine running the Rex
+# app (rex-open also forwards the localhost callback port back here).
+if [[ -z ${BROWSER-} ]] && (( $+commands[rex-open] )); then
+  export BROWSER=rex-open
+fi
+{{- end }}
